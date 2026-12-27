@@ -1,0 +1,294 @@
+# The closed-class lexicon of the sentence roles (see roles.rs).
+#
+# A section is a word class or a property; its words follow, separated by
+# spaces. A word has one class at most, and any number of properties. What
+# is not here gets its class from jieba's dictionary tag.
+#
+# Left out on purpose:
+# - 得 as a modal verb (děi): it cannot be told from the particle.
+# - 还是 and 就是: a conjunction or an adverb with 是, by context only.
+# - 一些, 一点儿, 些 as measure words: amounts, not marked.
+# - 号 and 楼 as measure words: nouns in 三号, 三楼.
+# - 下 as a localizer: after a noun it is as often the verb (爷爷下围棋),
+# and jieba's tag of what follows does not tell (围棋 is a verb to it).
+
+# ---- word classes ----
+
+[pronoun]
+我 你 您 他 她 它 我们 你们 他们 她们 它们 咱们 大家 自己 别人 谁
+这儿 那儿 哪儿 这里 那里 哪里
+我家 你家 他家 她家
+
+# What stands before a noun as its attributive, or alone in its place.
+[determiner]
+这 那 哪 每 什么 多少 这些 那些 哪些
+
+[numeral]
+零 一 二 两 三 四 五 六 七 八 九 十 百 千 万 亿 几 半
+
+# An amount: attributive before a noun, a complement after an adjective.
+[amount]
+一点儿 一点 一些
+
+[localizer]
+上 里 外 前 后 中 内 旁
+以外
+上面 下面 里面 外面 前面 后面 上边 下边 里边 外边 前边 后边
+旁边 中间 左边 右边 对面 附近 东边 西边 南边 北边
+
+[preposition]
+在 从 到 往 向 对 给 跟 比 把 被 离 为 为了 关于 除了 按照 根据 通过 对于
+朝 沿着 替 由 比起
+
+[adverb]
+很 非常 太 真 最 更 挺 特别 比较 十分 有点儿 有点 极 多么 这么 那么 不太
+不 没 别 也 都 还 就 才 又 再 只 已经 正在 正 常常 经常 总是 总 一直 一起
+一共 一定 马上 先 当然 可能 大概 也许 互相 突然 终于 忽然 几乎 差不多
+怎么 为什么 慢慢 好好 更加 稍微 尤其 其实 确实 永远 从来 到处 一边 顺便
+仍然 到底 究竟 难道 原来 本来 往往 渐渐 逐渐 亲自 重新 好像 大约 不断
+不必 千万 真的 一块儿 完全 尽量 只好 曾经 竟然 居然 果然 简直 根本 反正
+偶尔 赶快 赶紧 连忙 立刻 及时 按时 随时 始终 一向 起码 至少 仅 仅仅 便
+却 倒 并 刚 刚刚 老是 反复
+一下子 往前 往后 往回 往右 往右边 往左边 往前面 往后面 往里面 往外面
+
+# An adjective, or an adverb right before a verb.
+[adjective-adverb]
+多 少 快 慢 早 晚
+
+[modal]
+会 能 可以 要 想 应该 该 愿意 敢 必须 能够 不用
+
+[aspect]
+了 着 过
+
+[de]
+的
+
+[dei]
+得
+
+# Told apart by context only: their clause stays unmarked.
+[unsure]
+还是 就是 在家 下 连 随着 约 相比
+往前走 往后走 往上走 往下走 往上爬 往下跳 想开 没钱买 花都
+
+[di]
+地
+
+# Part of the noun before it.
+[plural]
+们
+
+[final]
+吗 呢 吧 啊 呀 嘛 啦 哦 呗
+
+# These begin a clause.
+[clause-conjunction]
+因为 所以 但是 可是 不过 如果 要是 虽然 而且 然后 于是 因此 不但 不仅
+只要 只有 除非 既然 无论 不管 尽管 否则 不然 同时 另外 而 并且 接着 但
+万一 接下来 比如 例如
+
+# These join words.
+[word-conjunction]
+和 或者 或 与 及
+
+# Said alone; no part of a clause. A clause that is one of these as
+# several tokens (不 客气) is left alone too.
+[phrase]
+你好 您好 谢谢 再见 不客气 没关系 对不起 不好意思 请问 好的 是的 嗯 喂
+没问题 不用谢 没事 加油 晚安 早上好 你们好 大家好 太好了
+
+# Time words jieba does not tag as such.
+[time]
+每天 每年 以前 以后 后来 最近 刚才 有时候 有时 一会儿 最后 周末 平时
+小时候 将来 目前 当时
+春节 新年 元旦 国庆节 中秋节 端午节 圣诞节
+
+# Verbs jieba tags otherwise, or not at all.
+[verb]
+是 有 没有 学 回家 上学 跑步 用 尝 上班 下班 游泳 唱歌 跳舞 旅游 开车
+做饭 聊天 散步 考试 毕业 结婚 生病 感冒 发烧 出差 见面 帮忙 上网 购物
+请假 放假 迟到 洗澡 爬山 起床 睡觉 下雨 下雪 问 穿 飞 画 记 换 放学
+同意 讲话 点菜 试试 打电话 刮风 丢 以为 明白 小心 习惯 祝贺 关心
+等 上车 下车 坐车 坐火车 坐飞机 坐地铁 穿衣服 喝咖啡 看电视 踢足球 打篮球
+洗衣服 做作业 吃晚饭 画画 张开 上坡 下坡 感觉 上楼 下楼 进门 出门 回国 出国 住院 出院 团圆
+野餐 注意安全 出去玩 参观
+登机 动身 读书 干杯 挂号 合影 化妆 会见 祭祖 结账 戒 戒烟 浪费 利用 流 流泪 迷路 排队
+失业 刷卡 委托 洗碗 消失 写字 移民 责备 走路 做客 炒菜 踢球 发邮件 充值 钓鱼 收费
+跳绳 购票 花钱 省钱 商量 节约 节省 开业 开学 传 数 指 录 刷 选 投票 化装 彩排
+重复 反对 相处 照相 滑冰 滑雪 原谅 过敏 去世 过期 过年 过节 长大 赞美 轻视 热爱 恭喜 充满
+剪头发 发短信 学法语 做手术 玩游戏 玩电脑 喝啤酒 打网球 打麻将 写日记 写文章 吃水果
+买房子 买手机 骑单车 做广告
+
+# Verbs and nouns both, which jieba tags as one of the two.
+[verb-noun]
+报告 编辑 病 代表 登记 规定 记录 计划 建议 交流 经历 联系 评价 评论 体会 体验 误会
+总结 贡献 证明 指导 主张 装饰 命令 问候 录音 约会 省 想象 祝福 进步
+
+# Adjectives jieba tags otherwise, or not at all.
+[adjective]
+热 饿 高兴 可爱 好吃 好喝 好看 好听 好玩 美味 有意思 客气 忙 渴 累 困 贵
+舒服 便宜 开心 难过 着急 紧张 很多 不少 不错 怎么样 一样 有名 快乐
+生气 酸 辣 咸 香 蓝 安静 新鲜 热情 棒 帅 美 美丽 暗 空 笨 富 流利 标准
+普通 礼貌 可怕 伤心 细心 精彩 错 疼 奇怪 满意 亮 干 急 流行 可惜 感动 兴奋
+
+# Nouns jieba tags otherwise, or that look like a numeral with a measure word.
+[noun]
+东西 一口气 一半 一切 一生 一路 一带 一家人 车 鸟 糖 超市 爱好 中介 围棋 可乐 生日 邻居 问题 学费
+酒吧 网吧 出租车 办公室 复印机
+
+# ---- properties ----
+
+# Measure words: marked, and a measure word at all, only after a numeral
+# or a demonstrative. Elsewhere the word is what its class says.
+[measure]
+个 本 杯 件 张 只 条 口 块 斤 公斤 瓶 碗 位 家 辆 双 层 页 句 种 岁 元 毛
+角 分 名 台 部 把 支 枝 片 篇 封 间 座 棵 朵 首 道 门 节 段 份 套 顿 场 包
+盒 袋 箱 米 公里 克 千克 厘米 度 倍 群 对 副 头 匹 根 颗 粒 滴 排 批 项 所
+栋 扇 幅 串 束 堆 架 艘 盘 壶 桶 罐 筐 篮 身 桌 站 步 笔 声 眼 阵 番
+次 遍 下 回 趟
+年 天 分钟 周 秒 刻 晚 夜
+点 点钟
+
+# Of these, what makes words of its own with a numeral: 三角形, 四年制.
+[unit]
+角 元 年 度 次 倍 分 位 点 岁 声 米 周 刻 身 天 夜 晚 下 回 番 步 克
+
+# Adverbs of degree: what follows one is an adjective.
+[degree]
+很 非常 太 真 最 更 挺 特别 比较 十分 有点儿 有点 极 多么 这么 那么 不太
+
+# Adverbs a token can begin with: 很大, 不冷, 太贵, 没去.
+[prefix]
+很 不 太 最 没 不太
+
+# Result, direction and potential complements, as tokens after a verb:
+# 看完, 走进来, 找不到.
+[complement]
+完 懂 见 好 掉 住 开 错 对 光 干净 清楚 明白 上来 下来 进来 出来 回来
+起来 过来 上去 下去 进去 出去 回去 过去 来 去 走
+起 不到 不了 不见
+
+# Verbs that take a verb or a clause as their object.
+[takes-verb]
+喜欢 爱 觉得 知道 开始 希望 认为 以为 打算 决定 说 问 告诉 看见 听说 发现
+记得 忘记 忘 准备 继续 学 学习 学会 练习 需要 同意 相信 感觉 感到 害怕 怕
+讨厌 计划 建议 试 试试 懂 明白 担心 注意 习惯 值得 想要 听 听见 看到 看
+回答 表示 说明 证明 保证 答应 拒绝 后悔 假装 负责 坚持 考虑 想起 是 等 在乎
+
+# Of these, the verbs whose object may have a subject of its own, when
+# something stands before the verb: 我知道他来. After the others what looks
+# like a subject is the verb's object: 学习汉语很有意思.
+[takes-clause]
+知道 看见 看到 听见 发现 相信 记得 忘记 忘 需要 同意 害怕 怕 建议 懂 明白
+担心 回答 表示 说明 证明 保证 后悔 想起 是 在乎
+
+# With nothing before the verb too: 觉得他很好.
+[opinion]
+觉得 认为 以为 希望 听说 感觉 感到 说
+
+# Only when the subject does something: 看他跑步, 等雨停. Not 看书很有意思.
+[watched]
+看 听 等 喜欢 爱 讨厌
+
+# Pivotal verbs: their object is the subject of the next verb, the pivot
+# (兼语). Not 带, 陪 or 送, after which the next verb is as often the
+# first one's subject's (我带孩子去公园).
+[pivotal]
+请 让 叫 使 派 要求 帮 帮助 教 祝 欢迎 邀请 通知 劝 催 命令 允许
+禁止 鼓励 提醒
+
+# Verbs of motion: another verb may follow them at once (去看, 回家吃饭).
+[motion]
+去 来 回 回家 回来 回去 上学 上班 出去 进来 过来 过去
+坐火车 坐飞机 坐地铁 开车 上楼 下楼 进门 出门 回国 出国
+
+# Prepositions that are the predicate when no verb follows (他在家).
+[preposition-verb]
+在 给 到
+
+# Nouns a pronoun modifies without 的 (我家, 他们学校, 你们这儿). Before
+# another noun they are one of a pair (新郎新娘), not its attributive.
+[close]
+家 爸爸 妈妈 哥哥 姐姐 弟弟 妹妹 爷爷 奶奶 外公 外婆 爸 妈 哥 姐 儿子
+女儿 丈夫 妻子 先生 太太 老公 老婆 朋友 男朋友 女朋友 同学 老师 同事
+学校 公司 班 国 这儿 那儿 这里 那里 家里 父母 父亲 母亲 孩子 家人 房间
+宿舍 国家 新郎 新娘 医生 护士 男人 女人 男孩 女孩
+
+# Measure words of how often: a complement after a verb.
+[verbal]
+次 遍 下 回 趟
+
+# Measure words of how long: a complement after a verb.
+[duration]
+年 天 分钟 周 秒 刻 晚 夜
+
+# Nouns of how long, after 个: 半个小时, 两个月.
+[duration-noun]
+小时 月 星期 钟头 礼拜 半小时
+
+# Measure words of the clock: 七点 is a time word.
+[clock]
+点 点钟
+
+# What ends a clause that is no sentence of its own (我买书的时候).
+[subordinator]
+时候 时 以后 以前 之后 之前 的话 后
+
+# Verbs of what there is or what the weather does: with no other subject,
+# a time word before one is the subject (星期二下雨, 现在有很多人).
+[exists]
+有 没有 没 下雨 下雪 刮风
+
+# A measure word and its noun as one token, after a numeral (两 本书,
+# 六 块钱): the first character is marked.
+[measure-noun]
+本书 块钱 毛钱 个人 口人 杯水 杯酒 道菜 碗饭 碗面 首歌 朵花 辆车 封信 顿饭
+
+# Verbs that take two objects: 给他一本书, 问老师一个问题.
+[double-object]
+给 送 送给 告诉 教 问 借 借给 还 还给 交 交给 递 递给 寄 寄给 找 卖
+付 欠 租 通知 留给 带给 叫 答应 回答
+
+# Modal verbs that are verbs of their own before a noun: 我要咖啡, 他会中文.
+[modal-verb]
+要 想 会
+
+# Verbs whose object is how long something takes: 需要三十分钟.
+[takes-time]
+要 需要 花 用
+
+# Prepositions that are the result of the verb before them, their noun
+# phrase its object: 住在北京, 走到学校, 送给他.
+[resulting]
+在 到 给
+
+# Verbs that 来, 去 and 走 complete (回去, 拿来): after another verb
+# they are verbs of their own (坐火车去).
+[directed]
+回 进 出 过 起 跑 拿 带 搬 送 寄 飞 开 走
+
+# What one has or lacks to do something: 没有时间休息, 没钱买票.
+[means]
+时间 办法 机会 钱 空 事 事情 能力 力气 勇气 理由 权利 必要 兴趣 地方 工夫 信心 作业
+
+# One name with 小 or 老 before it (小李), or with a title after it.
+[surname]
+王 李 张 刘 陈 杨 黄 赵 吴 周 徐 孙 马 朱 胡 林 郭 何 高 罗 郑 梁 谢 宋 唐 许
+邓 冯 韩 曹 曾 彭 蔡 潘 田 董 袁 叶 蒋 杜 苏 魏 吕 丁 沈 姚 卢 钱 白 方
+
+[title]
+老师 先生 小姐 太太 女士 医生 大夫 经理 教授 同学 校长 师傅 律师 阿姨 叔叔 老板
+
+# Verbs to jieba that open a clause and have no role in it: 看来他很忙.
+[opener]
+看来 还好
+
+# The same before a comma: 还有，你要休息. Elsewhere 还有 is a verb.
+[aside]
+看来 还好 还有
+
+# Adverbs that jieba joins to a verb or an adjective in a token its
+# dictionary does not have: 多高, 难写.
+[joined]
+多 难 好
