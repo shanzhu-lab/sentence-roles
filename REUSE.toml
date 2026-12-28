@@ -5,3 +5,21 @@ path = "**"
 precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 Adrian Hill"
 SPDX-License-Identifier = "MIT OR Apache-2.0"
+
+[[annotations]]
+path = "web/notices/jieba.txt"
+precedence = "override"
+SPDX-FileCopyrightText = "2013 Sun Junyi"
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = "web/notices/jieba-rs.txt"
+precedence = "override"
+SPDX-FileCopyrightText = ["2018 - 2019 messense", "2019 Paul Meng"]
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = "web/notices/include-flate-compress.txt"
+precedence = "override"
+SPDX-FileCopyrightText = "SOFe"
+SPDX-License-Identifier = "Apache-2.0"

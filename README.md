@@ -36,11 +36,14 @@ let analysis = analyze(&tokens, &jieba);
 
 `analysis.roles` has 我 as the subject, 买 as the predicate, 一本 as an attributive and 书 as the object, and `analysis.measures` has the 本 of 一本.
 
+A web page takes the roles from a WebAssembly module, which `nix build .#web` writes. [`docs/WEB.md`](docs/WEB.md) shows how to call it.
+
 ## Development
 
 ```sh
 nix develop            # the dev shell, or `direnv allow` once
-cargo nextest run      # the tests
+cargo nextest run --workspace   # the tests
+nix build .#web        # the WebAssembly module, in result/
 SENTENCE_ROLES=<file> cargo nextest run --run-ignored only --no-capture   # write the sentences of a file with their roles
 nix flake check        # the checks of the flake
 nix fmt                # format every file

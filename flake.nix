@@ -49,16 +49,52 @@
                 ./Cargo.toml
                 ./Cargo.lock
                 ./src
+                ./web
               ];
             };
             strictDeps = true;
+            cargoExtraArgs = "--locked --workspace";
           };
           cargoArtifacts = craneLib.buildDepsOnly cargo;
+          web =
+            let
+              target = "wasm32-unknown-unknown";
+              webCraneLib = (crane.mkLib pkgs).overrideToolchain (
+                _: toolchain.override { targets = [ target ]; }
+              );
+              clang = pkgs.llvmPackages.clang-unwrapped;
+            in
+            webCraneLib.buildPackage (
+              cargo
+              // {
+                pname = "sentence-roles-web";
+                cargoExtraArgs = "--locked --package sentence-roles-web";
+                doCheck = false;
+                env = {
+                  CARGO_BUILD_TARGET = target;
+                  CC_wasm32_unknown_unknown = lib.getExe' clang "clang";
+                  AR_wasm32_unknown_unknown = lib.getExe' pkgs.llvmPackages.bintools-unwrapped "llvm-ar";
+                  CFLAGS_wasm32_unknown_unknown = "-isystem ${lib.getLib clang}/lib/clang/${lib.versions.major clang.version}/include";
+                };
+                installPhaseCommand = ''
+                  install -Dm644 target/${target}/release/sentence_roles_web.wasm $out/sentence-roles.wasm
+                  install -Dm644 -t $out/LICENSES ${./LICENSES}/*
+                  sh ${./web/notice.sh} "$cargoVendorDir" ${./web/notices} > $out/NOTICE.md
+                '';
+                meta.license = with lib.licenses; [
+                  mit
+                  asl20
+                  bsd3
+                  zlib
+                ];
+              }
+            );
           treefmt = treefmt-nix.lib.evalModule pkgs {
             projectRootFile = "flake.nix";
             programs = {
               nixfmt.enable = true;
               taplo.enable = true;
+              shfmt.enable = true;
               rustfmt = {
                 enable = true;
                 package = toolchain;
@@ -88,6 +124,7 @@
             settings.global.excludes = [
               "LICENSES/*"
               "LICENSE-*"
+              "web/notices/*"
             ];
           };
         in
@@ -97,17 +134,23 @@
             craneLib
             cargo
             cargoArtifacts
+            web
             treefmt
             ;
         };
     in
     {
+      packages = forAllSystems (pkgs: {
+        inherit (project pkgs) web;
+      });
+
       checks = forAllSystems (
         pkgs:
         let
           p = project pkgs;
         in
         {
+          inherit (p) web;
           tests = p.craneLib.cargoNextest (p.cargo // { inherit (p) cargoArtifacts; });
           doctests = p.craneLib.cargoDocTest (p.cargo // { inherit (p) cargoArtifacts; });
           docs = p.craneLib.cargoDoc (
@@ -141,6 +184,7 @@
               cargo-deny
               cargo-nextest
               cargo-shear
+              shellcheck
             ];
           };
         }

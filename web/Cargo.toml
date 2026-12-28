@@ -1,0 +1,17 @@
+[package]
+name = "sentence-roles-web"
+description = "sentence-roles as a WebAssembly module"
+version = "1.0.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/shanzhu-lab/sentence-roles"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+sentence-roles = { path = ".." }
+
+[lints]
+workspace = true

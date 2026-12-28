@@ -10,13 +10,19 @@ publish = false
 [dependencies]
 jieba-rs = "0.11.0"
 
-[lints.rust]
+[lints]
+workspace = true
+
+[workspace]
+members = ["web"]
+
+[workspace.lints.rust]
 rust_2018_idioms = { level = "warn", priority = -1 }
 unreachable_pub = "warn"
 unsafe_code = "deny"
 unused_qualifications = "warn"
 
-[lints.clippy]
+[workspace.lints.clippy]
 pedantic = { level = "warn", priority = -1 }
 must_use_candidate = "allow"
 allow_attributes = "warn"
@@ -28,3 +34,9 @@ todo = "warn"
 unimplemented = "warn"
 unwrap_used = "warn"
 wildcard_enum_match_arm = "warn"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true
